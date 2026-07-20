@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ボイスメモ ― 自動文字起こし</title>
+<meta name="robots" content="noindex, nofollow" />
+<style>
+  :root{
+    --bg:#eef0f4;
+    --phone-bg:#f7f8fa;
+    --card:#ffffff;
+    --primary:#5b6ee8;
+    --text:#282b33;
+    --text-dim:#8a8f9c;
+    --border:#e1e4ea;
+    --shadow:rgba(40,45,60,.14);
+    --bubble-a:#eef0ff;
+    --bubble-b:#f1f3f5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#15171c;
+      --phone-bg:#1b1d23;
+      --card:#22242b;
+      --primary:#7c8bf0;
+      --text:#e8e9ee;
+      --text-dim:#8f93a0;
+      --border:#33353d;
+      --shadow:rgba(0,0,0,.4);
+      --bubble-a:#2a2d3d;
+      --bubble-b:#2a2b31;
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#eef0f4; --phone-bg:#f7f8fa; --card:#ffffff; --primary:#5b6ee8;
+    --text:#282b33; --text-dim:#8a8f9c; --border:#e1e4ea; --shadow:rgba(40,45,60,.14);
+    --bubble-a:#eef0ff; --bubble-b:#f1f3f5;
+  }
+  :root[data-theme="dark"]{
+    --bg:#15171c; --phone-bg:#1b1d23; --card:#22242b; --primary:#7c8bf0;
+    --text:#e8e9ee; --text-dim:#8f93a0; --border:#33353d; --shadow:rgba(0,0,0,.4);
+    --bubble-a:#2a2d3d; --bubble-b:#2a2b31;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:var(--bg);
+    display:flex;
+    justify-content:center;
+    padding:2rem 1rem;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--text);
+  }
+  .phone{
+    width:100%;
+    max-width:420px;
+    background:var(--phone-bg);
+    border-radius:24px;
+    box-shadow:0 20px 50px var(--shadow);
+    overflow:hidden;
+    border:1px solid var(--border);
+  }
+  header{
+    padding:1.2rem 1.2rem .9rem;
+    border-bottom:1px solid var(--border);
+  }
+  .eyebrow{
+    font-size:.66rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+  }
+  h1{
+    margin:.2rem 0 0;
+    font-size:1.05rem;
+    font-weight:700;
+  }
+  .player{
+    margin:1rem 1.2rem;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:1rem 1.1rem;
+  }
+  .player-top{
+    display:flex;
+    align-items:center;
+    gap:.7rem;
+  }
+  .play-btn{
+    width:36px;height:36px;border-radius:50%;
+    background:var(--primary);
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:.9rem;
+    flex-shrink:0;
+  }
+  .wave{
+    flex:1;
+    display:flex;
+    align-items:center;
+    gap:2px;
+    height:28px;
+  }
+  .wave span{
+    flex:1;
+    background:var(--primary);
+    opacity:.55;
+    border-radius:2px;
+  }
+  .wave span:nth-child(4n){opacity:.9;}
+  .duration{
+    font-variant-numeric:tabular-nums;
+    font-size:.72rem;
+    color:var(--text-dim);
+    white-space:nowrap;
+  }
+  .player-note{
+    margin-top:.6rem;
+    font-size:.68rem;
+    color:var(--text-dim);
+  }
+  .transcript{
+    padding:0 1.2rem 1.4rem;
+    display:flex;
+    flex-direction:column;
+    gap:.55rem;
+  }
+  .line{
+    max-width:82%;
+    padding:.55rem .8rem;
+    border-radius:14px;
+    font-size:.86rem;
+    line-height:1.6;
+  }
+  .line.a{
+    background:var(--bubble-a);
+    align-self:flex-start;
+    border-bottom-left-radius:4px;
+  }
+  .line.b{
+    background:var(--bubble-b);
+    align-self:flex-end;
+    border-bottom-right-radius:4px;
+  }
+  .speaker{
+    display:block;
+    font-size:.65rem;
+    font-weight:700;
+    color:var(--text-dim);
+    margin-bottom:.15rem;
+  }
+  .cutoff{
+    text-align:center;
+    font-size:.72rem;
+    color:var(--text-dim);
+    font-style:italic;
+    margin-top:.3rem;
+    padding-top:.8rem;
+    border-top:1px dashed var(--border);
+  }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <header>
+      <div class="eyebrow">ボイスメモ ・ 自動文字起こし</div>
+      <h1>録音_1029.m4a</h1>
+    </header>
+    <div class="player">
+      <div class="player-top">
+        <div class="play-btn">▶</div>
+        <div class="wave">
+          <span style="height:35%"></span><span style="height:60%"></span><span style="height:25%"></span><span style="height:80%"></span>
+          <span style="height:45%"></span><span style="height:70%"></span><span style="height:30%"></span><span style="height:55%"></span>
+          <span style="height:20%"></span><span style="height:65%"></span><span style="height:40%"></span><span style="height:75%"></span>
+          <span style="height:30%"></span><span style="height:50%"></span><span style="height:15%"></span><span style="height:60%"></span>
+        </div>
+        <div class="duration">1:47</div>
+      </div>
+      <div class="player-note">※このデータは静止画のモックです。実プレイでは進行役が声を変えて読み上げてもOK。</div>
+    </div>
+    <div class="transcript">
+      <div class="line a"><span class="speaker">友人</span>――ねえ、本当にやるの?</div>
+      <div class="line b"><span class="speaker">美咲</span>だってこのままじゃ何も変わらないじゃん。おばあちゃんに聞いたんだけど、旧図書室の一番奥の棚の裏に、古い鏡が隠されてるんだって。</div>
+      <div class="line a"><span class="speaker">友人</span>鏡に何するの?</div>
+      <div class="line b"><span class="speaker">美咲</span>自分の名前を書いた紙を燃やしながら、「私はもうすぐ、向こうへ渡ります」って三回唱えるの。それだけ。</div>
+      <div class="line a"><span class="speaker">友人</span>え、それだけで願い事叶うなんて怪しくない?</div>
+      <div class="line b"><span class="speaker">美咲</span>怪しくてもいい。今のままより、マシだから。</div>
+      <div class="cutoff">――ここで録音は途切れています――</div>
+    </div>
+  </div>
+</body>
+</html>

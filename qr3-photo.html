@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>写真</title>
+<meta name="robots" content="noindex, nofollow" />
+<style>
+  :root{
+    --chrome:#111216;
+    --chrome-text:#e7e8ec;
+    --chrome-dim:#8a8d97;
+    --page-bg:#05060a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:var(--page-bg);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:2rem 1rem;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  .phone{
+    width:100%;
+    max-width:420px;
+    background:var(--chrome);
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 25px 60px rgba(0,0,0,.6);
+  }
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:.9rem 1.1rem .7rem;
+    color:var(--chrome-text);
+  }
+  .topbar .date{
+    font-size:.72rem;
+    color:var(--chrome-dim);
+    letter-spacing:.03em;
+  }
+  .topbar .icons{
+    font-size:.9rem;
+    color:var(--chrome-dim);
+    letter-spacing:.5em;
+  }
+  .photo-frame{
+    position:relative;
+    width:100%;
+    aspect-ratio:4/5;
+    overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 50% 0%, #1c2436 0%, #0a0d16 55%, #05060a 100%);
+  }
+  svg{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    display:block;
+  }
+  .grain{
+    position:absolute;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 2px);
+    mix-blend-mode:overlay;
+    pointer-events:none;
+  }
+  .caption{
+    padding:1rem 1.1rem 1.3rem;
+    color:var(--chrome-text);
+  }
+  .caption .title{
+    font-size:.85rem;
+    font-weight:600;
+    margin-bottom:.3rem;
+  }
+  .caption .meta{
+    font-size:.7rem;
+    color:var(--chrome-dim);
+    line-height:1.7;
+  }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="topbar">
+      <span class="date">失踪当夜 ・ 21:52</span>
+      <span class="icons">⋯</span>
+    </div>
+    <div class="photo-frame">
+      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1a2233"/>
+            <stop offset="100%" stop-color="#05060a"/>
+          </linearGradient>
+          <radialGradient id="moonglow" cx="80%" cy="12%" r="30%">
+            <stop offset="0%" stop-color="#3a4a5c" stop-opacity=".55"/>
+            <stop offset="100%" stop-color="#3a4a5c" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect x="0" y="0" width="400" height="500" fill="url(#sky)"/>
+        <rect x="0" y="0" width="400" height="500" fill="url(#moonglow)"/>
+
+        <!-- library building silhouette (rounded, matches the round library wing) -->
+        <path d="M 40 320 Q 40 200 160 200 Q 280 200 280 320 L 280 420 L 40 420 Z" fill="#0d1119"/>
+        <!-- window with faint second silhouette -->
+        <rect x="150" y="250" width="60" height="80" rx="4" fill="#232c3d"/>
+        <g opacity="0.28" filter="blur(1px)">
+          <ellipse cx="180" cy="300" rx="14" ry="26" fill="#0a0d16"/>
+          <circle cx="180" cy="266" r="9" fill="#0a0d16"/>
+        </g>
+
+        <!-- entrance doorway -->
+        <rect x="120" y="360" width="70" height="60" fill="#070911"/>
+
+        <!-- hazard tape across doorway -->
+        <line x1="110" y1="372" x2="200" y2="392" stroke="#8a6a2a" stroke-width="6" opacity=".8"/>
+        <line x1="110" y1="392" x2="200" y2="372" stroke="#8a6a2a" stroke-width="6" opacity=".8"/>
+
+        <!-- foreground: 美咲's silhouette walking toward the building -->
+        <g transform="translate(255,395)">
+          <ellipse cx="0" cy="46" rx="10" ry="3" fill="#000" opacity=".3"/>
+          <path d="M -6 46 L -4 10 Q -10 -6 -4 -20 L 4 -20 Q 10 -6 4 10 L 6 46 Z" fill="#030407"/>
+          <circle cx="0" cy="-27" r="7" fill="#030407"/>
+        </g>
+
+        <!-- ground fog -->
+        <rect x="0" y="440" width="400" height="60" fill="#05060a" opacity=".5"/>
+      </svg>
+      <div class="grain"></div>
+    </div>
+    <div class="caption">
+      <div class="title">職員室の窓から撮影した一枚</div>
+      <div class="meta">下校時刻を過ぎても戻らない美咲さんを心配して、とっさに撮った写真。<br/>立入禁止のテープをくぐり、図書館棟へ向かう後ろ姿が写っている。</div>
+    </div>
+  </div>
+</body>
+</html>
